@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { RegisterConsent } from "@/components/register-consent";
 import { HeroStage } from "./hero-stage";
+import { SakuraPetals } from "./sakura-petals";
 import { TypedText } from "./typed-text";
 import styles from "./home.module.css";
 
@@ -25,6 +26,7 @@ export function HomeHero({ kicker, intro, preview = false }: { kicker: string; i
           fetchPriority={preview ? undefined : "high"}
           sizes="100vw"
         />
+        {!preview && <SakuraPetals />}
         <div className={`container ${styles.cardText}`}>
           <div className={styles.heroCopy}>
             <Heading id={preview ? undefined : "hero-title"} className={styles.heroTitle}>

@@ -14,6 +14,7 @@ import { TypedText } from "./typed-text";
 import styles from "./home.module.css";
 import { timed } from "@/lib/perf";
 import type { Metadata } from "next";
+import { JoinPreview, MinecraftPreview, SignInPreview, VerifyPreview } from "./join-previews";
 
 // Title and description come from the root layout.
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -53,11 +54,10 @@ async function loadUpcomingEvents() {
 }
 
 const steps = (serverAddress: string | null) => [
-  // Images: re-shoot with `node scripts/capture-join-guide.mjs`.
-  { title: "Sign in with Discord", copy: "Press Continue with Discord on the Register page. This creates your ChulaCraft profile.", img: "1-discord.webp", w: 1040, h: 426 },
-  { title: "Verify Chula", copy: "Sign in with your @chula.ac.th or @student.chula.ac.th Google account. Pick carefully, it can't be changed later.", img: "2-verify.webp", w: 1080, h: 574 },
-  { title: "Add your Minecraft name", copy: "Type your Java Edition username in Settings. Up to 5 usernames go on the whitelist.", img: "3-minecraft.webp", w: 1180, h: 610 },
-  { title: "Join", copy: `In Minecraft Java Edition, open Multiplayer → Add Server and enter ${serverAddress ?? "the server address"}.`, img: "4-join.webp", w: 1280, h: 388 },
+  { title: "Sign in with Discord", copy: "Press Continue with Discord on the Register page. This creates your ChulaCraft profile.", preview: <SignInPreview /> },
+  { title: "Verify Chula", copy: "Sign in with your @chula.ac.th or @student.chula.ac.th Google account. Pick carefully, it can't be changed later.", preview: <VerifyPreview /> },
+  { title: "Add your Minecraft name", copy: "Type your Java Edition username in Settings. Up to 5 usernames go on the whitelist.", preview: <MinecraftPreview /> },
+  { title: "Join", copy: `In Minecraft Java Edition, open Multiplayer → Add Server and enter ${serverAddress ?? "the server address"}.`, preview: <JoinPreview address={serverAddress} /> },
 ];
 
 export default async function HomePage() {
@@ -120,9 +120,7 @@ export default async function HomePage() {
                 <h3>{s.title}</h3>
                 <p>{s.copy}</p>
               </div>
-              <div className={styles.stepShot}>
-                <Image src={`/images/guide/${s.img}`} alt="" width={s.w} height={s.h} sizes="(min-width: 1000px) 520px, 90vw" />
-              </div>
+              {s.preview}
             </li>
           ))}
         </ol>

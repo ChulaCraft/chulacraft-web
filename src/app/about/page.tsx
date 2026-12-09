@@ -36,7 +36,7 @@ export default async function AboutPage() {
   return (
     <>
       <main>
-        <section className={styles.hero} aria-labelledby="about-title">
+        <section className={styles.hero} aria-labelledby="about-title" data-own-scene>
           <Image className={styles.heroImage} src="/images/collection/current/2026-08-23_17.58.05.webp" alt="" fill preload sizes="100vw" />
           <div className={`container ${styles.heroInner}`}>
             <span className="kicker" aria-hidden="true" />

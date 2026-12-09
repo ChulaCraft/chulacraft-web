@@ -11,7 +11,7 @@ export function ErrorScreen({ code, title, body, primary, secondary, help }: {
 }) {
   return (
     <>
-      <main className={styles.main}>
+      <main className={styles.main} data-own-scene>
         <Image className={styles.bg} src="/images/collection/current/2026-08-12_20.42.49.webp" alt="" fill sizes="100vw" />
         <div className={`container ${styles.inner}`}>
           <p className={styles.code} aria-hidden="true">{code}</p>
