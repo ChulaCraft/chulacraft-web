@@ -62,10 +62,19 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg,
-    color-mix(in oklab, color-mix(in oklab, var(--night) 25%, black) 84%, transparent) 0%,
-    color-mix(in oklab, color-mix(in oklab, var(--night) 25%, black) 68%, transparent) 46%,
-    transparent 74%);
+  background:
+    linear-gradient(to top, color-mix(in oklab, var(--night) 55%, transparent) 0%, transparent 40%),
+    linear-gradient(90deg,
+      color-mix(in oklab, var(--night) 86%, transparent) 0%,
+      color-mix(in oklab, var(--night) 62%, transparent) 40%,
+      color-mix(in oklab, var(--night) 18%, transparent) 60%,
+      transparent 72%);
+}
+
+.petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 /* The copy sits nearer the left edge than the page container, so it stays
@@ -159,12 +168,13 @@
   }
 }
 
-/* Then "Chula" is selected: a pink block sweeps in behind it and its letters
-   turn to night, the way highlighted text looks in an editor. */
+/* Then "Chula" is selected: a pink block sweeps in behind it and its
+   letters turn white, the way highlighted text looks in an editor. */
 .chula {
   position: relative;
   display: inline-flex;
   isolation: isolate;
+  margin-inline-end: 0.14em;
 }
 
 .chula::before {
@@ -191,7 +201,7 @@
 
 @keyframes chula-ink {
   to {
-    color: var(--night);
+    color: var(--moon);
   }
 }
 
@@ -509,7 +519,7 @@
   padding-block: clamp(28px, 4vw, 44px);
   display: grid;
   grid-template-columns: minmax(64px, 1.4fr) 4fr 6fr;
-  align-items: center;
+  align-items: start;
   gap: 20px clamp(24px, 4vw, 56px);
   border-top: 1px solid var(--edge);
 }
@@ -548,16 +558,57 @@
   font-size: 16px;
 }
 
-.stepShot {
-  border: 1px solid var(--edge);
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--surface);
+.preview {
+  min-width: 0;
+  user-select: none;
 }
 
-.stepShot img {
-  width: 100%;
-  height: auto;
+/* Steps 1-3 are pictures of the real UI; hovering them changes nothing. */
+.preview * {
+  transition: none !important;
+}
+
+.joinCard {
+  padding: 22px 24px;
+  display: grid;
+  gap: 8px;
+  background: var(--sunken);
+}
+
+.joinLabel {
+  color: var(--text-3);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.joinAddress {
+  color: var(--ink);
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.2;
+}
+
+.joinNote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.joinNote svg {
+  flex: none;
+}
+
+.joinNote strong {
+  color: var(--text);
+}
+
+.joinActions {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 
 @media (max-width: 860px) {
@@ -566,7 +617,7 @@
     align-items: start;
   }
 
-  .stepShot {
+  .step > :last-child {
     grid-column: 1 / -1;
   }
 }

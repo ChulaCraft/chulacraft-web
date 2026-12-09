@@ -13,8 +13,9 @@ export function CUIcon({ className }: IconProps) {
   </svg>;
 }
 
-export function GoogleIcon({ className }: IconProps) {
-  return <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.8 10.2H12v3.9h5.6c-.5 2.6-2.7 4.1-5.6 4.1a6.2 6.2 0 1 1 4-10.9l2.9-2.9A10.2 10.2 0 1 0 12 22.2c5.9 0 10-4.1 10-10 0-.7-.1-1.3-.2-2Z" /></svg>;
+export function GoogleIcon({ className, size = 18 }: IconProps & { size?: number }) {
+  // eslint-disable-next-line @next/next/no-img-element -- a 4 KB static logo; next/image adds nothing here
+  return <img className={className} src="/images/google-g.webp" alt="" width={Math.round(size * 94 / 96)} height={size} aria-hidden="true" />;
 }
 
 export function ArrowIcon({ className }: IconProps) {

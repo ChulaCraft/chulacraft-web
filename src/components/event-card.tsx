@@ -33,6 +33,18 @@ export function eventImageUrl(path: string) {
   return `${base}/storage/v1/object/public/${BUCKET}/${path}`;
 }
 
+/** A shot of the world stands in for a missing poster, picked by category so
+ *  a list of cover-less events doesn't repeat one picture. */
+const FALLBACK_SCENES: Record<string, string> = {
+  build: "/images/collection/current/2026-08-23_17.58.05.webp",
+  community: "/images/collection/beta/firstEnderdragonBeat.webp",
+  survival: "/images/collection/beta/2026-08-03_18.57.27.webp",
+  minigame: "/images/collection/current/2026-08-12_20.42.49.webp",
+};
+
+const fallbackScene = (category: string | null) =>
+  FALLBACK_SCENES[category ?? ""] ?? FALLBACK_SCENES.survival;
+
 const BANGKOK = "Asia/Bangkok";
 
 function start(iso: string) {
@@ -73,9 +85,11 @@ export function EventCard({ event, coverSrc, featured = false }: { event: Upcomi
             sizes={featured ? "(min-width: 900px) 440px, 100vw" : "(min-width: 1200px) 380px, (min-width: 520px) 50vw, 100vw"}
             preload={featured} unoptimized={!!coverSrc} />
         </> : (
-          // No cover uploaded: the panel's own tone stands in, so the grid keeps
-          // its rhythm rather than showing a broken image.
-          <span className={styles.placeholder} aria-hidden="true" />
+          <span className={styles.placeholder} aria-hidden="true">
+            <Image className={styles.placeholderImage} src={fallbackScene(event.category)} alt="" fill
+              sizes={featured ? "(min-width: 900px) 440px, 100vw" : "(min-width: 1200px) 380px, (min-width: 520px) 50vw, 100vw"} />
+            <span className={styles.placeholderLabel}>{category ?? "Event"}</span>
+          </span>
         )}
       </div>
 

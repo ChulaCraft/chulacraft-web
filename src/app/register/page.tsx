@@ -5,7 +5,7 @@ import styles from "./register.module.css";
 import { DiscordAuthButton } from "@/components/discord-auth";
 import { RegisterConsent } from "@/components/register-consent";
 import { GoogleSignInButton } from "@/components/google-auth";
-import { DiscordIcon, PixelIcon } from "@/components/icons";
+import { DiscordIcon, GoogleIcon, PixelIcon } from "@/components/icons";
 import { discordCommunityUrl } from "@/lib/site-links";
 
 export const metadata: Metadata = {
@@ -60,7 +60,7 @@ export default async function RegisterPage() {
             <div className={styles.or} aria-hidden="true"><span />or<span /></div>
 
             <GoogleSignInButton className={styles.provider}>
-              <span className={`${styles.providerIcon} ${styles.providerIconLight}`} aria-hidden="true">G</span>
+              <span className={`${styles.providerIcon} ${styles.providerIconGoogle}`} aria-hidden="true"><GoogleIcon size={24} /></span>
               <span className={styles.providerText}>
                 <strong>Sign in with Google</strong>
                 <span>Only if you&apos;ve already linked one to your profile</span>
